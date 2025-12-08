@@ -48,7 +48,7 @@
 
         <!-- 지표 카드 -->
         <section class="post-stats" aria-label="게시글 지표">
-          <div class="stat-card" aria-label="좋아요 수">
+          <div class="stat-card stat-card-like" id="like-card" aria-label="좋아요 수" role="button" tabindex="0">
             <div class="stat-label">좋아요</div>
             <div class="stat-value" id="like-count">0</div>
           </div>
@@ -95,14 +95,15 @@
     </main>
 
     <script type="module">
-  import { mountHeader } from "/component/header/insertHeader.js";
-  (async () => {
-    await mountHeader("header-placeholder", {
-      addProfileMenu: true,
-      addBackButton: true,
-      backHref: "/pages/board/board.html",
-    });
-  })();
-</script>
+      import { mountHeader } from "/component/header/insertHeader.js";
+      (async () => {
+        await mountHeader("header-placeholder", {
+          addProfileMenu: true,
+          addBackButton: true,
+          backHref: "/pages/board/board.html",
+        });
+      })();
+    </script>
+    <script type="module" src="./postView.js"></script>
   </body>
 </html>

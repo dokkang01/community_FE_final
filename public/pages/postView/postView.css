@@ -100,7 +100,38 @@ html, body {
 .post-content { padding: 8px 0 4px; }
 .content-body { font-size: 16px; color: var(--fg); }
 .content-body p { margin: 0 0 1em; }
-.content-body img { max-width: 100%; height: auto; border-radius: 10px; }
+
+/* 게시글 이미지 스타일 */
+.post-image-container {
+  margin: 20px 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.post-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+  cursor: pointer;
+}
+
+.post-image:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.image-error {
+  color: var(--fg-muted);
+  font-size: 14px;
+  text-align: center;
+  padding: 16px;
+  background: #f9fafb;
+  border-radius: 8px;
+  border: 1px dashed var(--line);
+}
 
 /* Stats cards */
 .post-stats {
@@ -116,6 +147,28 @@ html, body {
   padding: 14px;
   text-align: center;
   box-shadow: 0 1px 6px rgba(0,0,0,.06);
+  transition: all 0.2s ease;
+}
+.stat-card-like {
+  cursor: pointer;
+  user-select: none;
+}
+.stat-card-like:hover {
+  background: #f9fafb;
+  border-color: var(--primary);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0,0,0,.1);
+}
+.stat-card-like.liked {
+  background: #fef2f2;
+  border-color: #ef4444;
+}
+.stat-card-like.liked .stat-label {
+  color: #ef4444;
+  font-weight: 600;
+}
+.stat-card-like.liked .stat-value {
+  color: #ef4444;
 }
 .stat-label { color: var(--fg-muted); font-size: 13px; margin-bottom: 6px; }
 .stat-value { font-size: 20px; font-weight: 800; letter-spacing: 0.02em; color: var(--fg); }

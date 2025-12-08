@@ -15,6 +15,7 @@
     import { mountHeader } from "/component/header/insertHeader.js";
     (async () => { await mountHeader(); })();
   </script>
+  <script src="/functions/uploadPicture.js"></script>
   <script defer src="./postAdd.js"></script>
 </head>
 <body>
@@ -33,10 +34,15 @@
         <textarea id="post-content" name="content" placeholder="내용을 입력해주세요." rows="12" required></textarea>
       </div>
 
-      <div class="field inline">
-        <label class="label">이미지</label>
-        <input id="post-image" type="file" accept="image/*" hidden />
-        <button id="upload-btn" type="button" class="btn">이미지 업로드</button>
+      <div class="field">
+        <label class="label">이미지 (선택사항)</label>
+        <div class="image-upload-area">
+          <div class="upload-area" id="upload-area" aria-label="이미지 업로드" tabindex="0">
+            <span class="upload-text">+ 이미지 추가</span>
+          </div>
+          <input type="file" id="post-image" name="images" accept="image/*" multiple style="display:none;" />
+          <div id="image-preview-container" class="image-preview-container"></div>
+        </div>
       </div>
 
      
