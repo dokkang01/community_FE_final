@@ -269,11 +269,33 @@ function renderPost(post, currentUserId = null) {
       // 기존 이벤트 리스너 제거 후 새로 추가 (중복 방지)
       const newDeleteBtn = deleteBtn.cloneNode(true);
       deleteBtn.parentNode.replaceChild(newDeleteBtn, deleteBtn);
-      // 삭제 기능은 나중에 구현
-      newDeleteBtn.addEventListener('click', () => {
-        if (confirm('정말로 이 게시글을 삭제하시겠습니까?')) {
-          // TODO: 삭제 API 호출
-          console.log('게시글 삭제 기능은 아직 구현되지 않았습니다.');
+      
+      newDeleteBtn.addEventListener('click', async () => {
+        // 삭제 확인
+        const confirmed = confirm('정말로 이 레시피를 삭제하시겠습니까?\n삭제된 게시글은 복구할 수 없습니다.');
+        if (!confirmed) {
+          return;
+        }
+
+        // 삭제 진행 중 표시
+        const originalText = newDeleteBtn.textContent;
+        newDeleteBtn.disabled = true;
+        newDeleteBtn.textContent = '삭제 중...';
+        newDeleteBtn.style.opacity = '0.6';
+
+        try {
+          await deletePost(post.id);
+          alert('게시글이 삭제되었습니다.');
+          // 게시판으로 리다이렉트
+          window.location.href = '/pages/board/board.html';
+        } catch (err) {
+          console.error('[postView] 게시글 삭제 중 오류:', err);
+          alert(err.message || '게시글 삭제에 실패했습니다. 잠시 후 다시 시도해주세요.');
+          
+          // 버튼 상태 복원
+          newDeleteBtn.disabled = false;
+          newDeleteBtn.textContent = originalText;
+          newDeleteBtn.style.opacity = '';
         }
       });
     } else {
@@ -386,6 +408,50 @@ async function getCurrentUser() {
     console.error("[postView] getCurrentUser 에러:", err);
     throw err;
   }
+}
+
+/**
+ * 게시글을 삭제한다.
+ * 엔드포인트는 DELETE /api/posts/{postId}
+ */
+async function deletePost(postId) {
+  if (!window.API || !API.url) {
+    throw new Error("API 설정 누락");
+  }
+
+  const url = API.url(`/posts/${encodeURIComponent(postId)}`);
+
+  const res = await fetch(url, {
+    method: "DELETE",
+    credentials: "include",
+  });
+
+  if (!res.ok) {
+    if (res.status === 401) {
+      throw new Error("로그인이 필요합니다.");
+    }
+    if (res.status === 403) {
+      throw new Error("게시글을 삭제할 권한이 없습니다.");
+    }
+    if (res.status === 404) {
+      throw new Error("게시글을 찾을 수 없습니다.");
+    }
+    
+    const errorText = await res.text().catch(() => "");
+    let errorMessage = "게시글 삭제에 실패했습니다.";
+    try {
+      const errorJson = JSON.parse(errorText);
+      errorMessage = errorJson.message || errorMessage;
+    } catch (e) {
+      if (errorText) {
+        errorMessage = errorText;
+      }
+    }
+    throw new Error(errorMessage);
+  }
+
+  // 204 No Content 또는 200 OK 모두 성공으로 처리
+  return true;
 }
 
 /**
