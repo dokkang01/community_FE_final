@@ -7,16 +7,16 @@
   --gap-lg: 24px;
   --radius: 12px;                  /* match login.css rounded */
 
-  /* colors (aligned with login.css) */
-  --fg: #333;                      /* login.css h1 color */
-  --fg-muted: #555;                /* login labels */
-  --page-bg: #f4f6f9;              /* login body bg */
-  --surface: #fff;                 /* card */
-  --line: #e5e7eb;                 /* subtle borders */
-  --primary: #0078ff;              /* login primary */
-  --primary-hover: #005fcc;        /* login hover */
-  --danger: #ef4444;               /* red */
-  --danger-hover: #dc2626;         /* darker red */
+  /* 요리 테마 색상 */
+  --fg: #2C1810;
+  --fg-muted: #8B6F47;
+  --page-bg: #FFF8F0;
+  --surface: #fff;
+  --line: #FFE5D9;
+  --primary: #FF6B35;
+  --primary-hover: #FF8C42;
+  --danger: #FF5722;
+  --danger-hover: #E64A19;
 }
 
 /* reserve space for fixed header */
@@ -93,7 +93,7 @@ html, body {
 .text-input:focus {
   border-color: var(--primary);
   outline: none;
-  box-shadow: 0 0 0 3px rgba(0, 120, 255, 0.15);  /* login.css */
+  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.15);
 }
 
 /* Actions: center buttons like login.css */
@@ -109,16 +109,31 @@ html, body {
   border-radius: 8px;              /* login.css */
   font-size: 1rem; font-weight: 600; cursor: pointer;
   color: #fff;                     /* default text color for colored buttons */
-  background-color: var(--primary);
-  transition: background-color 0.2s;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+  transition: all 0.2s;
+  box-shadow: 0 2px 4px rgba(255, 107, 53, 0.3);
 }
 
 /* Specific variants */
-.btn-primary { background-color: var(--primary); }
-.btn-primary:hover { background-color: var(--primary-hover); }
+.btn-primary { 
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+  box-shadow: 0 2px 4px rgba(255, 107, 53, 0.3);
+}
+.btn-primary:hover { 
+  background: linear-gradient(135deg, var(--primary-hover) 0%, var(--primary) 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(255, 107, 53, 0.4);
+}
 
-.btn-danger { background-color: var(--primary); }
-.btn-danger:hover { background-color: var(--primary-hover); }
+.btn-danger { 
+  background: linear-gradient(135deg, var(--danger) 0%, var(--danger-hover) 100%);
+  box-shadow: 0 2px 4px rgba(255, 87, 34, 0.3);
+}
+.btn-danger:hover { 
+  background: linear-gradient(135deg, var(--danger-hover) 0%, var(--danger) 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(255, 87, 34, 0.4);
+}
 
 .btn-ghost { background-color: #eaeaea; color: #333; }
 .btn-ghost:hover { background-color: #d8d8d8; }

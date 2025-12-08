@@ -40,28 +40,52 @@ function renderList(items) {
 
   const frag = document.createDocumentFragment();
   items.forEach(p => {
-    const a = document.createElement('a');
-    a.className = 'title';
-    a.textContent = p.title;
-    a.href = `/pages/postView/postView.html?postId=${p.id}`;
-
+    // 카드 전체를 링크로 만들기
+    const item = document.createElement('a');
+    item.className = 'item';
+    item.href = `/pages/postView/postView.html?postId=${p.id}`;
+    
     const meta = document.createElement('div');
     meta.className = 'meta';
+    
+    const title = document.createElement('h3');
+    title.className = 'title';
+    title.textContent = p.title;
+    
     const subtitle = document.createElement('div');
     subtitle.className = 'subtitle';
-    subtitle.textContent = `${p.authorNickname || ''}`;
-    meta.appendChild(a);
-    meta.appendChild(subtitle);
-
+    subtitle.innerHTML = `👤 ${p.authorNickname || '익명'}`;
+    
+    // 통계 정보 (조회수, 좋아요, 댓글)
+    const stats = document.createElement('div');
+    stats.className = 'stats';
+    
+    const viewStat = document.createElement('span');
+    viewStat.className = 'stat-item';
+    viewStat.innerHTML = `👁️ ${p.viewCount || 0}`;
+    
+    const likeStat = document.createElement('span');
+    likeStat.className = 'stat-item';
+    likeStat.innerHTML = `❤️ ${p.likeCount || 0}`;
+    
+    const commentStat = document.createElement('span');
+    commentStat.className = 'stat-item';
+    commentStat.innerHTML = `💬 ${p.commentsCount || 0}`;
+    
+    stats.appendChild(viewStat);
+    stats.appendChild(likeStat);
+    stats.appendChild(commentStat);
+    
     const date = document.createElement('div');
     date.className = 'date';
     date.textContent = fmtDate(p.createdTime);
 
-    const item = document.createElement('div');
-    item.className = 'item';
+    meta.appendChild(title);
+    meta.appendChild(subtitle);
+    meta.appendChild(stats);
+    meta.appendChild(date);
+    
     item.appendChild(meta);
-    item.appendChild(date);
-
     frag.appendChild(item);
   });
   listEl.appendChild(frag);

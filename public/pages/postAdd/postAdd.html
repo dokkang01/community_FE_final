@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>게시글 작성</title>
+  <title>요리 조리 | 레시피 작성</title>
   <script src="/lib/config.js"></script>
   <script type="module">
     import { ensureAuthPage } from "/auth/authGuard.js";
@@ -22,16 +22,16 @@
   <div id="header-placeholder"></div>
 
   <main class="container" aria-labelledby="page-title" style="margin-top: 120px;">
-    <h1 id="page-title" class="page-title" style="text-align: center;">게시글 작성</h1>
+    <h1 id="page-title" class="page-title">🍳 레시피 작성</h1>
 
     <form id="post-form" class="post-form">
       <div class="field">
-        <label for="post-title" class="label">제목</label>
-        <input id="post-title" name="title" type="text" placeholder="제목을 입력해주세요 (최대 26글자)." required />
+        <label for="post-title" class="label">레시피 제목</label>
+        <input id="post-title" name="title" type="text" placeholder="예: 김치찌개, 파스타, 치킨 등 (최대 26글자)" required />
       </div>
       <div class="field">
-        <label for="post-content" class="label">내용</label>
-        <textarea id="post-content" name="content" placeholder="내용을 입력해주세요." rows="12" required></textarea>
+        <label for="post-content" class="label">레시피 설명</label>
+        <textarea id="post-content" name="content" placeholder="재료, 조리 방법, 팁 등을 자세히 적어주세요." rows="12" required></textarea>
       </div>
 
       <div class="field">

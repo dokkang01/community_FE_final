@@ -3,7 +3,7 @@ body {
   margin: 0;
   padding: 0;
   font-family: 'Segoe UI', Arial, sans-serif;
-  background-color: #f4f6f9;
+  background: linear-gradient(135deg, #FFF8F0 0%, #FFE5D9 100%);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -16,7 +16,8 @@ body {
   max-width: 480px;
   background-color: #fff;
   border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 20px rgba(255, 107, 53, 0.15);
+  border: 2px solid #FFE5D9;
   padding: 40px 32px;
   box-sizing: border-box;
   padding-top: 110px;
@@ -53,9 +54,9 @@ form {
 }
 
 .field input:focus {
-  border-color: #0078ff;
+  border-color: #FF6B35;
   outline: none;
-  box-shadow: 0 0 0 3px rgba(0, 120, 255, 0.15);
+  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.15);
 }
 
 /* Actions: center buttons */
@@ -79,14 +80,17 @@ form {
   border-radius: 8px;
   font-size: 1rem;
   cursor: pointer;
-  background-color: #0078ff;
+  background: linear-gradient(135deg, #FF6B35 0%, #FF8C42 100%);
   color: #fff;
   font-weight: 600;
-  transition: background-color 0.2s;
+  transition: all 0.2s;
+  box-shadow: 0 2px 4px rgba(255, 107, 53, 0.3);
 }
 
 .actions button:hover {
-  background-color: #005fcc;
+  background: linear-gradient(135deg, #FF8C42 0%, #FF6B35 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(255, 107, 53, 0.4);
 }
 
 /* Secondary link-styled button */
@@ -111,7 +115,7 @@ form {
   margin-top: 16px;
   text-align: center;
   font-size: 0.95rem;
-  color: #0078ff;
+  color: #FF6B35;
 }
 
 /* Responsive adjustments */
