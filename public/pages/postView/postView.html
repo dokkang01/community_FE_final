@@ -91,15 +91,15 @@
     </main>
 
     <script type="module">
-      import { mountHeader } from "/component/header/insertHeader.js";
-      (async () => {
-        await mountHeader("header-placeholder", {
-          addProfileMenu: true,
-          addBackButton: true,
-          backHref: "/pages/board/board.html",
-        });
-      })();
-    </script>
-    <script type="module" src="./postView.js"></script>
+  import { mountHeader } from "/component/header/insertHeader.js";
+  (async () => {
+    await mountHeader("header-placeholder", {
+      addProfileMenu: true,
+      addBackButton: true,
+      backHref: "/pages/board/board.html",
+    });
+  })();
+</script>
+<script type="module" src="./postView.js"></script>
   </body>
 </html>

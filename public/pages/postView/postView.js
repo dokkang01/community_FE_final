@@ -118,8 +118,8 @@ function renderPost(post, currentUserId = null) {
       p.style.fontStyle = 'italic';
       contentBody.appendChild(p);
       console.warn("[postView] 게시글 내용이 없습니다. post 객체 전체:", JSON.stringify(post, null, 2));
-    }
-    
+  }
+
     // 게시글 이미지 렌더링
     console.log("[postView] renderPost - 이미지 체크 시작");
     console.log("[postView] post.images 값:", post.images);
@@ -269,33 +269,16 @@ function renderPost(post, currentUserId = null) {
       // 기존 이벤트 리스너 제거 후 새로 추가 (중복 방지)
       const newDeleteBtn = deleteBtn.cloneNode(true);
       deleteBtn.parentNode.replaceChild(newDeleteBtn, deleteBtn);
-      
       newDeleteBtn.addEventListener('click', async () => {
-        // 삭제 확인
-        const confirmed = confirm('정말로 이 레시피를 삭제하시겠습니까?\n삭제된 게시글은 복구할 수 없습니다.');
-        if (!confirmed) {
-          return;
-        }
-
-        // 삭제 진행 중 표시
-        const originalText = newDeleteBtn.textContent;
-        newDeleteBtn.disabled = true;
-        newDeleteBtn.textContent = '삭제 중...';
-        newDeleteBtn.style.opacity = '0.6';
-
-        try {
-          await deletePost(post.id);
-          alert('게시글이 삭제되었습니다.');
-          // 게시판으로 리다이렉트
-          window.location.href = '/pages/board/board.html';
-        } catch (err) {
-          console.error('[postView] 게시글 삭제 중 오류:', err);
-          alert(err.message || '게시글 삭제에 실패했습니다. 잠시 후 다시 시도해주세요.');
-          
-          // 버튼 상태 복원
-          newDeleteBtn.disabled = false;
-          newDeleteBtn.textContent = originalText;
-          newDeleteBtn.style.opacity = '';
+        if (confirm('정말로 이 레시피를 삭제하시겠습니까?\n삭제된 게시글은 복구할 수 없습니다.')) {
+          try {
+            await deletePost(post.id);
+            alert('게시글이 삭제되었습니다.');
+            window.location.href = '/pages/board/board.html';
+          } catch (err) {
+            console.error('[postView] 게시글 삭제 중 오류:', err);
+            alert(err.message || '게시글 삭제에 실패했습니다. 잠시 후 다시 시도해주세요.');
+          }
         }
       });
     } else {
@@ -350,7 +333,7 @@ function renderComments(comments) {
       const formattedDate = fmtDate(comment.createdTime);
       time.textContent = formattedDate;
       time.setAttribute("datetime", comment.createdTime);
-    }
+  }
 
     meta.appendChild(avatar);
     meta.appendChild(author);
@@ -438,20 +421,11 @@ async function deletePost(postId) {
     }
     
     const errorText = await res.text().catch(() => "");
-    let errorMessage = "게시글 삭제에 실패했습니다.";
-    try {
-      const errorJson = JSON.parse(errorText);
-      errorMessage = errorJson.message || errorMessage;
-    } catch (e) {
-      if (errorText) {
-        errorMessage = errorText;
-      }
-    }
-    throw new Error(errorMessage);
+    throw new Error(errorText || `게시글 삭제 실패: ${res.status}`);
   }
 
   // 204 No Content 또는 200 OK 모두 성공으로 처리
-  return true;
+  return;
 }
 
 /**
