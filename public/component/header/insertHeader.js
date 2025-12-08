@@ -98,7 +98,20 @@ function addProfileDropdown(container) {
   img.className = "header-avatar";
   img.alt = "사용자 프로필";
   img.src = avatarUrl;
+  
+  // 이미지 로드 실패 시 기본 이미지로 대체
+  img.onerror = function() {
+    console.warn("[header] Avatar image failed to load, using default");
+    this.src = "/assets/images/user.png";
+  };
+  
+  // 이미지가 로드되었는지 확인
+  img.onload = function() {
+    console.log("[header] Avatar image loaded successfully");
+  };
+  
   container.appendChild(img);
+  console.log("[header] Avatar added to container", container);
 
   // 비동기로 백엔드에서 최신 프로필 이미지를 가져와 아바타를 갱신
   hydrateAvatarFromProfile(img);
@@ -150,13 +163,19 @@ function addProfileDropdown(container) {
 }
 
 async function hydrateAvatarFromProfile(imgEl) {
-  if (!window.API || !API.ENDPOINTS || !API.ENDPOINTS.USERS_ME) return;
+  if (!window.API || !API.ENDPOINTS || !API.ENDPOINTS.USERS_ME) {
+    console.warn("[header] API configuration missing, using default avatar");
+    return;
+  }
 
   try {
     const res = await fetch(API.url(API.ENDPOINTS.USERS_ME), {
       credentials: "include",
     });
-    if (!res.ok) return;
+    if (!res.ok) {
+      console.warn(`[header] Failed to fetch user profile: ${res.status}`);
+      return;
+    }
 
     const user = await res.json().catch(() => null);
     if (!user || !user.profilePicture) {
@@ -176,6 +195,11 @@ async function hydrateAvatarFromProfile(imgEl) {
     }
 
     imgEl.src = url;
+    imgEl.onerror = function() {
+      console.warn("[header] Profile picture failed to load, using default");
+      this.src = "/assets/images/user.png";
+    };
+    
     try {
       localStorage.setItem("profilePicture", url);
     } catch (_) {}

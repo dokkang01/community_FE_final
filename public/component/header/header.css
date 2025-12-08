@@ -69,6 +69,10 @@ body {
   border-radius: 50%;
   cursor: pointer;
   object-fit: cover;
+  display: block;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 .header-menu {
