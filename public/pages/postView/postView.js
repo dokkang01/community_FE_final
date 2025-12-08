@@ -352,20 +352,40 @@ async function getCurrentUser() {
     throw new Error("API 설정 누락");
   }
 
-  const res = await fetch(API.url(API.ENDPOINTS.USERS_ME), {
-    credentials: "include",
-  });
+  const url = API.url(API.ENDPOINTS.USERS_ME);
+  console.log("[postView] getCurrentUser 호출:", url);
 
-  if (!res.ok) {
-    if (res.status === 401) {
-      alert("로그인이 필요합니다.");
-      window.location.href = "/pages/login/login.html";
-      throw new Error("인증 필요");
+  try {
+    const res = await fetch(url, {
+      credentials: "include",
+    });
+
+    console.log("[postView] /users/me 응답 상태:", res.status, res.statusText);
+
+    if (!res.ok) {
+      // 401은 비로그인 상태를 의미하므로 예외를 던지되 리다이렉트는 하지 않음
+      // (게시글은 비로그인 사용자도 볼 수 있어야 함)
+      if (res.status === 401) {
+        console.log("[postView] 401 응답: 비로그인 상태 또는 토큰 만료");
+        throw new Error("인증 필요");
+      }
+      
+      const errorText = await res.text().catch(() => "");
+      console.error("[postView] /users/me 요청 실패:", res.status, errorText);
+      throw new Error(`사용자 정보 조회 실패: ${res.status}`);
     }
-    throw new Error(`사용자 정보 조회 실패: ${res.status}`);
-  }
 
-  return await res.json();
+    const userData = await res.json();
+    console.log("[postView] 사용자 정보 조회 성공:", userData);
+    return userData;
+  } catch (err) {
+    // 네트워크 에러나 기타 에러도 처리
+    if (err.message === "인증 필요") {
+      throw err; // 인증 필요 에러는 그대로 전달
+    }
+    console.error("[postView] getCurrentUser 에러:", err);
+    throw err;
+  }
 }
 
 /**
@@ -415,11 +435,17 @@ async function fetchPostDetail(postId, userId = null) {
     url += `?userId=${encodeURIComponent(userId)}`;
   }
 
+  console.log("[postView] fetchPostDetail 호출:", url);
+
   const res = await fetch(url, {
     credentials: "include",
   });
 
+  console.log("[postView] fetchPostDetail 응답 상태:", res.status, res.statusText);
+
   if (!res.ok) {
+    const errorText = await res.text().catch(() => "");
+    console.error("[postView] 게시글 조회 실패:", res.status, errorText);
     throw new Error(`게시글 조회 실패: ${res.status}`);
   }
 
@@ -529,19 +555,39 @@ document.addEventListener("DOMContentLoaded", async () => {
     // 현재 사용자 정보 가져오기
     const currentUser = await getCurrentUser();
     currentUserId = currentUser?.id || null;
+    console.log("[postView] 현재 사용자 ID:", currentUserId);
   } catch (err) {
-    console.warn("[postView] 사용자 정보를 가져올 수 없습니다. (비로그인 상태일 수 있음)");
+    console.warn("[postView] 사용자 정보를 가져올 수 없습니다. (비로그인 상태일 수 있음)", err);
+    // 비로그인 상태로 계속 진행 (게시글은 볼 수 있어야 함)
   }
 
   let postData = null;
   try {
+    console.log("[postView] 게시글 상세 조회 시작, postId:", postId, "userId:", currentUserId);
     postData = await fetchPostDetail(postId, currentUserId);
+    console.log("[postView] 게시글 상세 조회 성공");
     renderPost(postData, currentUserId); // currentUserId 전달
     if (postData.comments) {
       renderComments(postData.comments);
     }
   } catch (err) {
     console.error("[postView] 게시글 상세 조회 중 오류:", err);
+    // 401 에러인 경우 특별 처리
+    if (err.message && err.message.includes("401")) {
+      console.error("[postView] 401 에러: 인증 문제. 쿠키 확인 필요");
+      // 게시글 조회는 비로그인도 가능해야 하므로, 인증 없이 다시 시도
+      try {
+        console.log("[postView] 인증 없이 게시글 조회 재시도");
+        postData = await fetchPostDetail(postId, null);
+        renderPost(postData, null);
+        if (postData.comments) {
+          renderComments(postData.comments);
+        }
+        return;
+      } catch (retryErr) {
+        console.error("[postView] 재시도도 실패:", retryErr);
+      }
+    }
     alert("게시글 정보를 불러오지 못했습니다. 잠시 후 다시 시도해주세요.");
     window.location.href = "/pages/board/board.html";
     return;
