@@ -220,6 +220,13 @@ function renderPost(post, currentUserId = null) {
     commentCountEl.textContent = String(post.comments.length);
   }
 
+  // 조회수 표시
+  const viewCountEl = document.getElementById("view-count");
+  if (viewCountEl) {
+    const viewCount = post.viewCount !== undefined ? post.viewCount : 0;
+    viewCountEl.textContent = String(viewCount);
+  }
+
   // 좋아요 수 및 상태 표시
   const likeCountEl = document.getElementById("like-count");
   const likeCardEl = document.getElementById("like-card");
